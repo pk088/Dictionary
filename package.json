@@ -1,6 +1,7 @@
 {
   "name": "dictionary",
-  "homepage": "https://pk088.github.io/Dictionary",
+  "homepage": "https://pk088.github.io/Dictionary/",
+  
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,7 +11,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-  "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
