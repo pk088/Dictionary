@@ -192,7 +192,44 @@ function App() {
           ))}
         </div>
       )}
+{!data && !loading && !error && (
+  <div className="mt-10 w-full max-w-3xl text-center">
+    <h2 className="text-2xl font-bold">Find the meaning of any English word</h2>
+    <p className="mt-2 opacity-70">
+      Definitions, examples and pronunciation in one place.
+    </p>
 
+    <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      {[
+        ["📚", "Definitions", "Meanings grouped by part of speech"],
+        ["🔊", "Pronunciation", "Hear how a word is spoken"],
+        ["🕘", "History", "Revisit your recent searches"],
+      ].map(([icon, title, text]) => (
+        <div
+          key={title}
+          className="p-4 rounded-2xl border border-purple-500/30 bg-purple-500/5"
+        >
+          <div className="text-2xl">{icon}</div>
+          <h3 className="mt-2 font-semibold">{title}</h3>
+          <p className="mt-1 text-sm opacity-70">{text}</p>
+        </div>
+      ))}
+    </div>
+
+    <p className="mt-6 text-sm opacity-70">Try one:</p>
+    <div className="mt-2 flex justify-center flex-wrap gap-2">
+      {["serendipity", "resilient", "eloquent"].map((item) => (
+        <button
+          key={item}
+          onClick={() => searchWord(item)}
+          className="px-3 py-1 rounded-full border border-purple-500 text-sm hover:bg-purple-600 hover:text-white transition"
+        >
+          {item}
+        </button>
+      ))}
+    </div>
+  </div>
+)}
       {/* History */}
       {history.length > 0 && (
         <div className="mt-10 w-full max-w-xl">
